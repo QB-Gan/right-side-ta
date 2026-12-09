@@ -1,0 +1,74 @@
+{
+  "version": "1.0.0",
+  "macro_dashboard_url": "https://qb-gan.github.io/macro-dashboard/",
+  "tickers": [
+    {
+      "id": "gld",
+      "symbol": "GLD",
+      "tv_symbol": "AMEX:GLD",
+      "name": "黄金 ETF (GLD)",
+      "category": "gold",
+      "is_primary": true,
+      "linked_futures_id": "gc",
+      "benchmark": null
+    },
+    {
+      "id": "gc",
+      "symbol": "GC=F",
+      "tv_symbol": "COMEX:GC1!",
+      "name": "COMEX 黄金期货",
+      "category": "gold",
+      "is_primary": false,
+      "linked_futures_id": null,
+      "benchmark": null
+    },
+    {
+      "id": "mu",
+      "symbol": "MU",
+      "tv_symbol": "NASDAQ:MU",
+      "name": "美光科技 (MU)",
+      "category": "memory",
+      "is_primary": true,
+      "linked_futures_id": null,
+      "benchmark": "SOXX"
+    },
+    {
+      "id": "nvda",
+      "symbol": "NVDA",
+      "tv_symbol": "NASDAQ:NVDA",
+      "name": "英伟达 (NVDA)",
+      "category": "ai_semi",
+      "is_primary": true,
+      "linked_futures_id": null,
+      "benchmark": "SOXX"
+    }
+  ],
+  "indicators": {
+    "ema_fast": 10,
+    "ma_short": 20,
+    "ma_mid": 50,
+    "ma_long": 200,
+    "atr_period": 14,
+    "rsi_period": 14,
+    "vol_ma_period": 20,
+    "pivot_left": 4,
+    "pivot_right": 3,
+    "swing_atr_mult": 1.2,
+    "equal_level_tol_pct": 0.003
+  },
+  "signals": {
+    "volume_breakout_ratio": 1.25,
+    "volume_pullback_ratio": 0.9,
+    "overextended_atr_mult": 2.2,
+    "stop_atr_buffer": 0.5,
+    "default_target_rr": 2.2,
+    "pullback_zone_atr": 0.85,
+    "sweep_wick_min_ratio": 0.35
+  },
+  "dojo": {
+    "warmup_bars": 220,
+    "default_play_days": 65,
+    "initial_capital": 10000,
+    "risk_per_trade_pct": 0.02
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "右侧交易技术面看板与训练场",
+  "short_name": "右侧交易看板",
+  "description": "黄金(GLD/GC=F)、美光(MU)、英伟达(NVDA)右侧顺势雷达、SMC结构图与逐日推演刷题训练场",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#0b0f17",
+  "background_color": "#0b0f17",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
