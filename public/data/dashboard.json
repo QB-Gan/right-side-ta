@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T04:59:31Z",
+  "generatedAt": "2026-12-12T21:29:06Z",
   "dataSources": [
     "Yahoo Finance v8 OHLCV (GLD, GC=F, MU, NVDA, SOXX, DX-Y.NYB, ^VIX, ^TNX)",
     "FRED St. Louis Fed CSV (DFII10, BAMLH0A0HYM2, DGS10)"
@@ -31,13 +31,13 @@
   },
   "macro": {
     "dashboardUrl": "https://qb-gan.github.io/macro-dashboard/",
-    "updatedAt": "2026-12-12T04:59:31Z",
+    "updatedAt": "2026-12-12T21:29:06Z",
     "regimeLabel": "信用/波动收紧 · 防御优先",
     "regimeTone": "red",
-    "summary": "DXY 105.49 (+2.2%/4W) · 10Y TIPS 2.80% (-0.06pp) · HY OAS 3.76% (+0.56pp) · VIX 23.2 · US10Y 4.88% · SOXX 空头",
+    "summary": "DXY 105.51 (+2.3%/4W) · 10Y TIPS 2.80% (-0.06pp) · HY OAS 3.76% (+0.56pp) · VIX 23.2 · US10Y 4.88% · SOXX 空头",
     "dxy": {
-      "value": 105.49,
-      "change4wPct": 2.25,
+      "value": 105.51,
+      "change4wPct": 2.27,
       "aboveMa20": true,
       "date": "2026-12-11"
     },
@@ -127,8 +127,8 @@
         "metrics": [
           {
             "name": "美元指数 DXY",
-            "value": "105.49",
-            "trend": "强势 (+2.2%/4W · 压制黄金)"
+            "value": "105.51",
+            "trend": "强势 (+2.3%/4W · 压制黄金)"
           },
           {
             "name": "10Y TIPS 实际利率",
@@ -557,22 +557,22 @@
       "isPrimary": false,
       "linkedFuturesId": null,
       "latestDate": "2026-12-11",
-      "price": 3753.4,
-      "change1dPct": 0.2,
-      "change5dPct": -0.79,
-      "change20dPct": -3.39,
-      "volumeRatio": 0.68,
+      "price": 3743.7,
+      "change1dPct": -0.06,
+      "change5dPct": -1.05,
+      "change20dPct": -3.64,
+      "volumeRatio": 0.94,
       "atr14": 114.84,
-      "atrPct": 3.06,
-      "rsi14": 45.7,
-      "bias20Pct": 0.97,
-      "bias20Atr": 0.31,
-      "ema10": 3749.02,
-      "ma20": 3717.25,
-      "ma50": 3940.2,
-      "ma200": 4348.68,
-      "ma20Slope5d": -1.62,
-      "ma50Slope5d": -1.09,
+      "atrPct": 3.07,
+      "rsi14": 45.0,
+      "bias20Pct": 0.72,
+      "bias20Atr": 0.23,
+      "ema10": 3747.25,
+      "ma20": 3716.77,
+      "ma50": 3940.01,
+      "ma200": 4348.63,
+      "ma20Slope5d": -1.63,
+      "ma50Slope5d": -1.1,
       "dailyTrend": "bear",
       "dailyTrendLabel": "日线空头趋势",
       "weeklyTrend": "bear",
@@ -581,7 +581,7 @@
       "signalState": "AGGRESSIVE_SHORT_WATCH",
       "signalLabel": "空头反弹压制观察",
       "signalTone": "orange",
-      "headlineView": "日线空头格局（MA20<3940.20 MA50），密切观察价格反弹至 EMA10(3749.02)/MA20(3717.25) 压制带后的滞涨阴线或跌破 3425.20。",
+      "headlineView": "日线空头格局（MA20<3940.01 MA50），密切观察价格反弹至 EMA10(3747.25)/MA20(3716.77) 压制带后的滞涨阴线或跌破 3425.20。",
       "forbiddenAction": "严禁在下降趋势中把死猫跳当成反转抄底！只顺空或空仓等待。",
       "invalidationLine": {
         "price": 4192.15,
@@ -589,7 +589,7 @@
       },
       "keyLevels": {
         "resistance": 3927.2,
-        "support": 3717.25,
+        "support": 3716.77,
         "necklineShort": 3425.2,
         "necklineLong": 4157.7,
         "recentLH": 4157.7,
@@ -606,8 +606,8 @@
         "metrics": [
           {
             "name": "美元指数 DXY",
-            "value": "105.49",
-            "trend": "强势 (+2.2%/4W · 压制黄金)"
+            "value": "105.51",
+            "trend": "强势 (+2.3%/4W · 压制黄金)"
           },
           {
             "name": "10Y TIPS 实际利率",
@@ -634,7 +634,7 @@
           "label": "日线均线排列与斜率",
           "pass": true,
           "neutral": false,
-          "detail": "MA20 3717.25 (-1.62%/5d) / MA50 3940.20 (-1.09%/5d)"
+          "detail": "MA20 3716.77 (-1.63%/5d) / MA50 3940.01 (-1.10%/5d)"
         },
         {
           "id": "price_structure",
@@ -646,16 +646,16 @@
         {
           "id": "volume_confirm",
           "label": "量价配合 (突破放量/回踩缩量)",
-          "pass": true,
-          "neutral": false,
-          "detail": "当日量比 0.68x（突破需≥1.25x，回踩宜≤0.9x）"
+          "pass": false,
+          "neutral": true,
+          "detail": "当日量比 0.94x（突破需≥1.25x，回踩宜≤0.9x）"
         },
         {
           "id": "bias_room",
           "label": "MA20 乖离空间健康",
           "pass": true,
           "neutral": false,
-          "detail": "乖离 +1.0% (+0.31 ATR，警戒阈值 ±2.2 ATR)"
+          "detail": "乖离 +0.7% (+0.23 ATR，警戒阈值 ±2.2 ATR)"
         },
         {
           "id": "macro_wind",
@@ -671,13 +671,13 @@
           "title": "激进顺势 · 反弹均线遇阻试空",
           "direction": "short",
           "active": true,
-          "triggerCondition": "弱反弹至 EMA10(3749.02)~MA20(3717.25) 阻力带出现长上影或阴包阳",
-          "entryZone": "3717.25 - 3749.02",
-          "entryPrice": 3753.4,
+          "triggerCondition": "弱反弹至 EMA10(3747.25)~MA20(3716.77) 阻力带出现长上影或阴包阳",
+          "entryZone": "3716.77 - 3747.25",
+          "entryPrice": 3743.7,
           "stopLoss": 3984.62,
-          "stopPct": 6.16,
-          "targetPrice": 3244.72,
-          "targetPct": 13.55,
+          "stopPct": 6.44,
+          "targetPrice": 3213.68,
+          "targetPct": 14.16,
           "rr": 2.2,
           "riskNote": "激进试空需严防空头陷阱（V型逼空），触及 LH/MA20 上方止损线必须无条件离场。"
         },
@@ -1018,9 +1018,9 @@
       ],
       "activeRRBox": {
         "direction": "short",
-        "entry": 3753.4,
+        "entry": 3743.7,
         "stopLoss": 3984.62,
-        "target": 3244.72,
+        "target": 3213.68,
         "rr": 2.2,
         "style": "aggressive",
         "label": "激进 2.2R 计划",
