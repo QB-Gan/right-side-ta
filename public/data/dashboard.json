@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T11:54:43Z",
+  "generatedAt": "2026-12-18T17:18:26Z",
   "dataSources": [
     "Yahoo Finance v8 OHLCV (GLD, GC=F, MU, NVDA, SOXX, DX-Y.NYB, ^VIX, ^TNX)",
     "FRED St. Louis Fed CSV (DFII10, BAMLH0A0HYM2, DGS10)"
@@ -31,13 +31,13 @@
   },
   "macro": {
     "dashboardUrl": "https://qb-gan.github.io/macro-dashboard/",
-    "updatedAt": "2026-12-18T11:54:43Z",
+    "updatedAt": "2026-12-18T17:18:26Z",
     "regimeLabel": "宏观分化 · 精选右侧结构",
     "regimeTone": "yellow",
-    "summary": "DXY 106.10 (+2.1%/4W) · 10Y TIPS 2.81% (-0.07pp) · HY OAS 3.89% (+0.42pp) · VIX 20.8 · US10Y 4.97% · SOXX 震荡",
+    "summary": "DXY 106.26 (+2.3%/4W) · 10Y TIPS 2.81% (-0.07pp) · HY OAS 3.71% (+0.19pp) · VIX 18.0 · US10Y 4.99% · SOXX 震荡",
     "dxy": {
-      "value": 106.1,
-      "change4wPct": 2.12,
+      "value": 106.26,
+      "change4wPct": 2.27,
       "aboveMa20": true,
       "date": "2026-12-18"
     },
@@ -47,25 +47,25 @@
       "date": "2026-12-16"
     },
     "hyOas": {
-      "value": 3.89,
-      "change4wPp": 0.42,
-      "date": "2026-12-16"
+      "value": 3.71,
+      "change4wPp": 0.19,
+      "date": "2026-12-17"
     },
     "vix": {
-      "value": 20.82,
-      "change1dPct": 2.16,
+      "value": 17.97,
+      "change1dPct": -11.83,
       "date": "2026-12-18"
     },
     "us10y": {
-      "value": 4.97,
-      "change4wPp": -0.09,
-      "date": "2026-12-17"
+      "value": 4.99,
+      "change4wPp": -0.06,
+      "date": "2026-12-18"
     },
     "soxx": {
-      "value": 148.78,
+      "value": 148.1,
       "aboveMa20": true,
       "aboveMa50": false,
-      "date": "2026-12-17"
+      "date": "2026-12-18"
     }
   },
   "tickers": {
@@ -77,23 +77,23 @@
       "category": "gold",
       "isPrimary": true,
       "linkedFuturesId": "gc",
-      "latestDate": "2026-12-17",
-      "price": 339.19,
-      "change1dPct": 1.22,
-      "change5dPct": 0.31,
-      "change20dPct": -0.59,
-      "volumeRatio": 0.71,
-      "atr14": 7.51,
-      "atrPct": 2.21,
-      "rsi14": 45.8,
-      "bias20Pct": 0.68,
-      "bias20Atr": 0.31,
-      "ema10": 339.44,
-      "ma20": 336.88,
-      "ma50": 356.55,
-      "ma200": 394.12,
-      "ma20Slope5d": -0.99,
-      "ma50Slope5d": -1.17,
+      "latestDate": "2026-12-18",
+      "price": 334.13,
+      "change1dPct": -1.49,
+      "change5dPct": -1.95,
+      "change20dPct": -0.31,
+      "volumeRatio": 0.53,
+      "atr14": 7.47,
+      "atrPct": 2.24,
+      "rsi14": 42.6,
+      "bias20Pct": -0.8,
+      "bias20Atr": -0.36,
+      "ema10": 338.48,
+      "ma20": 336.83,
+      "ma50": 355.66,
+      "ma200": 393.46,
+      "ma20Slope5d": -0.8,
+      "ma50Slope5d": -1.19,
       "dailyTrend": "bear",
       "dailyTrendLabel": "日线空头趋势",
       "weeklyTrend": "bear",
@@ -102,15 +102,15 @@
       "signalState": "AGGRESSIVE_SHORT_WATCH",
       "signalLabel": "空头反弹压制观察",
       "signalTone": "orange",
-      "headlineView": "日线空头格局（MA20<356.55 MA50），密切观察价格反弹至 EMA10(339.44)/MA20(336.88) 压制带后的滞涨阴线或跌破 313.96。",
+      "headlineView": "日线空头格局（MA20<355.66 MA50），密切观察价格反弹至 EMA10(338.48)/MA20(336.83) 压制带后的滞涨阴线或跌破 313.96。",
       "forbiddenAction": "严禁在下降趋势中把死猫跳当成反转抄底！只顺空或空仓等待。",
       "invalidationLine": {
-        "price": 358.81,
-        "label": "空头结构失效线 (358.81)"
+        "price": 357.91,
+        "label": "空头结构失效线 (357.91)"
       },
       "keyLevels": {
-        "resistance": 352.91,
-        "support": 336.88,
+        "resistance": 336.83,
+        "support": 313.96,
         "necklineShort": 313.96,
         "necklineLong": 352.91,
         "recentLH": 352.91,
@@ -127,8 +127,8 @@
         "metrics": [
           {
             "name": "美元指数 DXY",
-            "value": "106.10",
-            "trend": "强势 (+2.1%/4W · 压制黄金)"
+            "value": "106.26",
+            "trend": "强势 (+2.3%/4W · 压制黄金)"
           },
           {
             "name": "10Y TIPS 实际利率",
@@ -137,7 +137,7 @@
           },
           {
             "name": "VIX 恐慌指数",
-            "value": "20.8",
+            "value": "18.0",
             "trend": "中性波动"
           }
         ]
@@ -155,7 +155,7 @@
           "label": "日线均线排列与斜率",
           "pass": true,
           "neutral": false,
-          "detail": "MA20 336.88 (-0.99%/5d) / MA50 356.55 (-1.17%/5d)"
+          "detail": "MA20 336.83 (-0.80%/5d) / MA50 355.66 (-1.19%/5d)"
         },
         {
           "id": "price_structure",
@@ -169,14 +169,14 @@
           "label": "量价配合 (突破放量/回踩缩量)",
           "pass": true,
           "neutral": false,
-          "detail": "当日量比 0.71x（突破需≥1.25x，回踩宜≤0.9x）"
+          "detail": "当日量比 0.53x（突破需≥1.25x，回踩宜≤0.9x）"
         },
         {
           "id": "bias_room",
           "label": "MA20 乖离空间健康",
           "pass": true,
           "neutral": false,
-          "detail": "乖离 +0.7% (+0.31 ATR，警戒阈值 ±2.2 ATR)"
+          "detail": "乖离 -0.8% (-0.36 ATR，警戒阈值 ±2.2 ATR)"
         },
         {
           "id": "macro_wind",
@@ -192,13 +192,13 @@
           "title": "激进顺势 · 反弹均线遇阻试空",
           "direction": "short",
           "active": true,
-          "triggerCondition": "弱反弹至 EMA10(339.44)~MA20(336.88) 阻力带出现长上影或阴包阳",
-          "entryZone": "336.88 - 339.44",
-          "entryPrice": 339.19,
-          "stopLoss": 356.66,
-          "stopPct": 5.15,
-          "targetPrice": 300.76,
-          "targetPct": 11.33,
+          "triggerCondition": "弱反弹至 EMA10(338.48)~MA20(336.83) 阻力带出现长上影或阴包阳",
+          "entryZone": "336.83 - 338.48",
+          "entryPrice": 336.83,
+          "stopLoss": 342.81,
+          "stopPct": 1.78,
+          "targetPrice": 323.67,
+          "targetPct": 3.91,
           "rr": 2.2,
           "riskNote": "激进试空需严防空头陷阱（V型逼空），触及 LH/MA20 上方止损线必须无条件离场。"
         },
@@ -210,10 +210,10 @@
           "triggerCondition": "收盘放量（量比≥1.25x）有效跌破前低颈线 313.96，确认 BOS↓",
           "entryZone": "收盘 ≤ 313.96",
           "entryPrice": 313.96,
-          "stopLoss": 332.73,
-          "stopPct": 5.98,
-          "targetPrice": 272.67,
-          "targetPct": 13.15,
+          "stopLoss": 332.64,
+          "stopPct": 5.95,
+          "targetPrice": 272.86,
+          "targetPct": 13.09,
           "rr": 2.2,
           "riskNote": "等待破位确认可有效躲过绝大多数诱空陷阱，代价是放弃最顶部一段利润。"
         }
@@ -539,13 +539,13 @@
       ],
       "activeRRBox": {
         "direction": "short",
-        "entry": 339.19,
-        "stopLoss": 356.66,
-        "target": 300.76,
+        "entry": 336.83,
+        "stopLoss": 342.81,
+        "target": 323.67,
         "rr": 2.2,
         "style": "aggressive",
         "label": "激进 2.2R 计划",
-        "startIndex": 2503
+        "startIndex": 2504
       }
     },
     "gc": {
@@ -561,9 +561,9 @@
       "change1dPct": -1.81,
       "change5dPct": -2.05,
       "change20dPct": -0.5,
-      "volumeRatio": 0.26,
-      "atr14": 106.99,
-      "atrPct": 2.92,
+      "volumeRatio": 0.52,
+      "atr14": 108.19,
+      "atrPct": 2.95,
       "rsi14": 42.8,
       "bias20Pct": -0.58,
       "bias20Atr": -0.2,
@@ -584,8 +584,8 @@
       "headlineView": "空头均线压制且结构破位/反弹遇阻确认，价格受压于 EMA10(3711.99) 与 MA20(3688.64) 下方，以 LH/均线上方作防守顺势做空。",
       "forbiddenAction": "严禁左侧抄底接飞刀！未出现带量 CHoCH 向上翻多前禁止做多。",
       "invalidationLine": {
-        "price": 3925.39,
-        "label": "空头结构失效线 (3925.39)"
+        "price": 3925.75,
+        "label": "空头结构失效线 (3925.75)"
       },
       "keyLevels": {
         "resistance": 3688.64,
@@ -606,8 +606,8 @@
         "metrics": [
           {
             "name": "美元指数 DXY",
-            "value": "106.10",
-            "trend": "强势 (+2.1%/4W · 压制黄金)"
+            "value": "106.26",
+            "trend": "强势 (+2.3%/4W · 压制黄金)"
           },
           {
             "name": "10Y TIPS 实际利率",
@@ -616,7 +616,7 @@
           },
           {
             "name": "VIX 恐慌指数",
-            "value": "20.8",
+            "value": "18.0",
             "trend": "中性波动"
           }
         ]
@@ -648,7 +648,7 @@
           "label": "量价配合 (突破放量/回踩缩量)",
           "pass": false,
           "neutral": false,
-          "detail": "当日量比 0.26x（突破需≥1.25x，回踩宜≤0.9x）"
+          "detail": "当日量比 0.52x（突破需≥1.25x，回踩宜≤0.9x）"
         },
         {
           "id": "bias_room",
@@ -674,10 +674,10 @@
           "triggerCondition": "弱反弹至 EMA10(3711.99)~MA20(3688.64) 阻力带出现长上影或阴包阳",
           "entryZone": "3688.64 - 3711.99",
           "entryPrice": 3667.1,
-          "stopLoss": 3752.69,
-          "stopPct": 2.33,
-          "targetPrice": 3478.8,
-          "targetPct": 5.13,
+          "stopLoss": 3753.65,
+          "stopPct": 2.36,
+          "targetPrice": 3476.69,
+          "targetPct": 5.19,
           "rr": 2.2,
           "riskNote": "激进试空需严防空头陷阱（V型逼空），触及 LH/MA20 上方止损线必须无条件离场。"
         },
@@ -689,10 +689,10 @@
           "triggerCondition": "收盘放量（量比≥1.25x）有效跌破前低颈线 3425.20，确认 BOS↓",
           "entryZone": "收盘 ≤ 3667.10",
           "entryPrice": 3667.1,
-          "stopLoss": 3934.58,
-          "stopPct": 7.29,
-          "targetPrice": 3078.64,
-          "targetPct": 16.05,
+          "stopLoss": 3935.29,
+          "stopPct": 7.31,
+          "targetPrice": 3077.08,
+          "targetPct": 16.09,
           "rr": 2.2,
           "riskNote": "等待破位确认可有效躲过绝大多数诱空陷阱，代价是放弃最顶部一段利润。"
         }
@@ -1019,8 +1019,8 @@
       "activeRRBox": {
         "direction": "short",
         "entry": 3667.1,
-        "stopLoss": 3934.58,
-        "target": 3078.64,
+        "stopLoss": 3935.29,
+        "target": 3077.08,
         "rr": 2.2,
         "style": "conservative",
         "label": "稳健 2.2R 计划",
@@ -1035,46 +1035,46 @@
       "category": "memory",
       "isPrimary": true,
       "linkedFuturesId": null,
-      "latestDate": "2026-12-17",
-      "price": 859.81,
-      "change1dPct": 7.24,
-      "change5dPct": 21.14,
-      "change20dPct": 21.91,
-      "volumeRatio": 1.23,
-      "atr14": 62.55,
-      "atrPct": 7.28,
-      "rsi14": 60.2,
-      "bias20Pct": 21.15,
-      "bias20Atr": 2.4,
-      "ema10": 760.02,
-      "ma20": 709.69,
-      "ma50": 796.43,
-      "ma200": 800.37,
-      "ma20Slope5d": 1.34,
-      "ma50Slope5d": -3.56,
+      "latestDate": "2026-12-18",
+      "price": 792.67,
+      "change1dPct": -7.81,
+      "change5dPct": 4.75,
+      "change20dPct": 14.81,
+      "volumeRatio": 0.83,
+      "atr14": 64.9,
+      "atrPct": 8.19,
+      "rsi14": 53.4,
+      "bias20Pct": 10.89,
+      "bias20Atr": 1.2,
+      "ema10": 765.96,
+      "ma20": 714.8,
+      "ma50": 791.57,
+      "ma200": 802.35,
+      "ma20Slope5d": 2.38,
+      "ma50Slope5d": -3.35,
       "dailyTrend": "bull",
       "dailyTrendLabel": "日线多头趋势",
       "weeklyTrend": "bear",
       "weeklyTrendLabel": "周线空头趋势",
       "relativeStrength": {
         "benchmark": "SOXX",
-        "ratio": 5.7791,
+        "ratio": 5.3523,
         "aboveMa20": true,
         "aboveMa50": true,
         "label": "强于 SOXX (板块领涨)"
       },
-      "signalState": "TREND_OVEREXTENDED",
-      "signalLabel": "多头超买乖离 · 禁追高",
+      "signalState": "AGGRESSIVE_LONG_WATCH",
+      "signalLabel": "多头回踩观察区",
       "signalTone": "yellow",
-      "headlineView": "趋势虽强但收盘高于 MA20 达 +2.4 ATR（+21.2%），短线盈亏比恶化；已有底仓移动止损保护，新仓静待缩量回踩 EMA10(760.02)/MA20(709.69)。",
-      "forbiddenAction": "严禁在高乖离区情绪化追高，更不可因涨多而逆势摸顶做空！",
+      "headlineView": "日线维持多头结构（MA20>791.57 MA50），当前等待缩量回踩 EMA10(765.96)/MA20(714.80) 企稳阳线或放量突破 774.80 确认。",
+      "forbiddenAction": "严禁在上升趋势中逆势做空；未出现右侧企稳确认前控制轻仓试错。",
       "invalidationLine": {
-        "price": 635.11,
-        "label": "多头结构失效线 (635.11)"
+        "price": 634.41,
+        "label": "多头结构失效线 (634.41)"
       },
       "keyLevels": {
-        "resistance": 877.0,
-        "support": 849.25,
+        "resistance": 827.58,
+        "support": 714.8,
         "necklineShort": 653.88,
         "necklineLong": 774.8,
         "recentLH": 774.8,
@@ -1091,27 +1091,27 @@
         "metrics": [
           {
             "name": "高收益债利差 HY OAS",
-            "value": "3.89%",
-            "trend": "信用走阔 (+0.42pp/4W · 风险偏好承压)"
+            "value": "3.71%",
+            "trend": "中性区间 (+0.19pp/4W)"
           },
           {
             "name": "美国 10Y 国债收益率",
-            "value": "4.97%",
-            "trend": "利率承压 (-0.09pp/4W · 压制估值)"
+            "value": "4.99%",
+            "trend": "利率承压 (-0.06pp/4W · 压制估值)"
           },
           {
             "name": "VIX 恐慌指数",
-            "value": "20.8",
-            "trend": "温和波动"
+            "value": "18.0",
+            "trend": "低波风险偏好佳"
           },
           {
             "name": "半导体 ETF SOXX",
-            "value": "$148.78",
+            "value": "$148.10",
             "trend": "均线交错 (板块分化)"
           },
           {
             "name": "相对强度 /SOXX",
-            "value": "5.7791",
+            "value": "5.3523",
             "trend": "强于 SOXX (板块领涨)"
           }
         ]
@@ -1129,7 +1129,7 @@
           "label": "日线均线排列与斜率",
           "pass": false,
           "neutral": false,
-          "detail": "MA20 709.69 (+1.34%/5d) / MA50 796.43 (-3.56%/5d)"
+          "detail": "MA20 714.80 (+2.38%/5d) / MA50 791.57 (-3.35%/5d)"
         },
         {
           "id": "price_structure",
@@ -1141,16 +1141,16 @@
         {
           "id": "volume_confirm",
           "label": "量价配合 (突破放量/回踩缩量)",
-          "pass": false,
-          "neutral": true,
-          "detail": "当日量比 1.23x（突破需≥1.25x，回踩宜≤0.9x）"
+          "pass": true,
+          "neutral": false,
+          "detail": "当日量比 0.83x（突破需≥1.25x，回踩宜≤0.9x）"
         },
         {
           "id": "bias_room",
           "label": "MA20 乖离空间健康",
-          "pass": false,
+          "pass": true,
           "neutral": false,
-          "detail": "乖离 +21.2% (+2.40 ATR，警戒阈值 ±2.2 ATR)"
+          "detail": "乖离 +10.9% (+1.20 ATR，警戒阈值 ±2.2 ATR)"
         },
         {
           "id": "macro_wind",
@@ -1165,14 +1165,14 @@
           "style": "aggressive",
           "title": "激进顺势 · 均线回踩企稳做多",
           "direction": "long",
-          "active": false,
-          "triggerCondition": "回踩 EMA10(760.02)~MA20(709.69) 缩量止跌并收出阳线反包",
-          "entryZone": "709.69 - 760.02",
-          "entryPrice": 760.02,
-          "stopLoss": 678.41,
-          "stopPct": 10.74,
-          "targetPrice": 939.56,
-          "targetPct": 23.62,
+          "active": true,
+          "triggerCondition": "回踩 EMA10(765.96)~MA20(714.80) 缩量止跌并收出阳线反包",
+          "entryZone": "714.80 - 765.96",
+          "entryPrice": 792.67,
+          "stopLoss": 682.35,
+          "stopPct": 13.92,
+          "targetPrice": 1035.37,
+          "targetPct": 30.62,
           "rr": 2.2,
           "riskNote": "激进单止损更紧、盈亏比更高，但存在二次下探 MA50 被扫风险，建议半仓分批。"
         },
@@ -1182,11 +1182,11 @@
           "direction": "long",
           "active": false,
           "triggerCondition": "收盘放量（量比≥1.25x）站稳前高颈线 774.80 上方，确认 BOS↑",
-          "entryZone": "收盘 ≥ 859.81",
-          "entryPrice": 859.81,
-          "stopLoss": 739.44,
+          "entryZone": "收盘 ≥ 792.67",
+          "entryPrice": 792.67,
+          "stopLoss": 681.7,
           "stopPct": 14.0,
-          "targetPrice": 1124.62,
+          "targetPrice": 1036.8,
           "targetPct": 30.8,
           "rr": 2.2,
           "riskNote": "右侧突破确认胜率更高，但入场点高于回踩位，务必按止损距离反推仓位。"
@@ -1513,13 +1513,13 @@
       ],
       "activeRRBox": {
         "direction": "long",
-        "entry": 760.02,
-        "stopLoss": 678.41,
-        "target": 939.56,
+        "entry": 792.67,
+        "stopLoss": 682.35,
+        "target": 1035.37,
         "rr": 2.2,
         "style": "aggressive",
         "label": "激进 2.2R 计划",
-        "startIndex": 2503
+        "startIndex": 2504
       }
     },
     "nvda": {
@@ -1530,30 +1530,30 @@
       "category": "ai_semi",
       "isPrimary": true,
       "linkedFuturesId": null,
-      "latestDate": "2026-12-17",
-      "price": 137.77,
-      "change1dPct": 11.75,
-      "change5dPct": 9.72,
-      "change20dPct": -8.74,
-      "volumeRatio": 1.17,
-      "atr14": 9.63,
-      "atrPct": 6.99,
-      "rsi14": 43.8,
-      "bias20Pct": -1.33,
-      "bias20Atr": -0.19,
-      "ema10": 131.62,
-      "ma20": 139.63,
-      "ma50": 175.92,
-      "ma200": 199.14,
-      "ma20Slope5d": -5.42,
-      "ma50Slope5d": -5.87,
+      "latestDate": "2026-12-18",
+      "price": 139.43,
+      "change1dPct": 1.2,
+      "change5dPct": 9.33,
+      "change20dPct": -4.49,
+      "volumeRatio": 0.45,
+      "atr14": 9.29,
+      "atrPct": 6.66,
+      "rsi14": 44.9,
+      "bias20Pct": 0.09,
+      "bias20Atr": 0.01,
+      "ema10": 133.04,
+      "ma20": 139.3,
+      "ma50": 174.1,
+      "ma200": 198.92,
+      "ma20Slope5d": -4.39,
+      "ma50Slope5d": -5.81,
       "dailyTrend": "bear",
       "dailyTrendLabel": "日线空头趋势",
       "weeklyTrend": "bear",
       "weeklyTrendLabel": "周线空头趋势",
       "relativeStrength": {
         "benchmark": "SOXX",
-        "ratio": 0.926,
+        "ratio": 0.9415,
         "aboveMa20": false,
         "aboveMa50": false,
         "label": "弱于 SOXX (板块跑输)"
@@ -1561,14 +1561,14 @@
       "signalState": "AGGRESSIVE_SHORT_WATCH",
       "signalLabel": "空头反弹压制观察",
       "signalTone": "orange",
-      "headlineView": "日线空头格局（MA20<175.92 MA50），密切观察价格反弹至 EMA10(131.62)/MA20(139.63) 压制带后的滞涨阴线或跌破 124.50。",
+      "headlineView": "日线空头格局（MA20<174.10 MA50），密切观察价格反弹至 EMA10(133.04)/MA20(139.30) 压制带后的滞涨阴线或跌破 124.50。",
       "forbiddenAction": "严禁在下降趋势中把死猫跳当成反转抄底！只顺空或空仓等待。",
       "invalidationLine": {
-        "price": 178.81,
-        "label": "空头结构失效线 (178.81)"
+        "price": 176.89,
+        "label": "空头结构失效线 (176.89)"
       },
       "keyLevels": {
-        "resistance": 139.63,
+        "resistance": 171.5,
         "support": 124.5,
         "necklineShort": 124.5,
         "necklineLong": 171.5,
@@ -1578,35 +1578,35 @@
         "recentHL": 210.18
       },
       "macroWind": {
-        "label": "科技流动性逆风 · 防御/顺空",
-        "tone": "green",
-        "shortFavor": "tailwind",
-        "longFavor": "headwind",
-        "detail": "利率/波动率或半导体板块走弱，个股反弹宜防范遇阻回落风险。",
+        "label": "宏观与板块分化 · 严守个股结构",
+        "tone": "yellow",
+        "shortFavor": "neutral",
+        "longFavor": "neutral",
+        "detail": "宏观因子多空参半，以个股自身均线、结构与量价为最高准绳。",
         "metrics": [
           {
             "name": "高收益债利差 HY OAS",
-            "value": "3.89%",
-            "trend": "信用走阔 (+0.42pp/4W · 风险偏好承压)"
+            "value": "3.71%",
+            "trend": "中性区间 (+0.19pp/4W)"
           },
           {
             "name": "美国 10Y 国债收益率",
-            "value": "4.97%",
-            "trend": "利率承压 (-0.09pp/4W · 压制估值)"
+            "value": "4.99%",
+            "trend": "利率承压 (-0.06pp/4W · 压制估值)"
           },
           {
             "name": "VIX 恐慌指数",
-            "value": "20.8",
-            "trend": "温和波动"
+            "value": "18.0",
+            "trend": "低波风险偏好佳"
           },
           {
             "name": "半导体 ETF SOXX",
-            "value": "$148.78",
+            "value": "$148.10",
             "trend": "均线交错 (板块分化)"
           },
           {
             "name": "相对强度 /SOXX",
-            "value": "0.9260",
+            "value": "0.9415",
             "trend": "弱于 SOXX (板块跑输)"
           }
         ]
@@ -1624,7 +1624,7 @@
           "label": "日线均线排列与斜率",
           "pass": true,
           "neutral": false,
-          "detail": "MA20 139.63 (-5.42%/5d) / MA50 175.92 (-5.87%/5d)"
+          "detail": "MA20 139.30 (-4.39%/5d) / MA50 174.10 (-5.81%/5d)"
         },
         {
           "id": "price_structure",
@@ -1636,23 +1636,23 @@
         {
           "id": "volume_confirm",
           "label": "量价配合 (突破放量/回踩缩量)",
-          "pass": false,
-          "neutral": true,
-          "detail": "当日量比 1.17x（突破需≥1.25x，回踩宜≤0.9x）"
+          "pass": true,
+          "neutral": false,
+          "detail": "当日量比 0.45x（突破需≥1.25x，回踩宜≤0.9x）"
         },
         {
           "id": "bias_room",
           "label": "MA20 乖离空间健康",
           "pass": true,
           "neutral": false,
-          "detail": "乖离 -1.3% (-0.19 ATR，警戒阈值 ±2.2 ATR)"
+          "detail": "乖离 +0.1% (+0.01 ATR，警戒阈值 ±2.2 ATR)"
         },
         {
           "id": "macro_wind",
           "label": "宏观流动性顺风",
-          "pass": true,
-          "neutral": false,
-          "detail": "科技流动性逆风 · 防御/顺空"
+          "pass": false,
+          "neutral": true,
+          "detail": "宏观与板块分化 · 严守个股结构"
         }
       ],
       "playbooks": {
@@ -1661,13 +1661,13 @@
           "title": "激进顺势 · 反弹均线遇阻试空",
           "direction": "short",
           "active": true,
-          "triggerCondition": "弱反弹至 EMA10(131.62)~MA20(139.63) 阻力带出现长上影或阴包阳",
-          "entryZone": "131.62 - 139.63",
-          "entryPrice": 137.77,
-          "stopLoss": 145.47,
-          "stopPct": 5.59,
-          "targetPrice": 120.83,
-          "targetPct": 12.3,
+          "triggerCondition": "弱反弹至 EMA10(133.04)~MA20(139.30) 阻力带出现长上影或阴包阳",
+          "entryZone": "133.04 - 139.30",
+          "entryPrice": 139.43,
+          "stopLoss": 158.95,
+          "stopPct": 14.0,
+          "targetPrice": 96.49,
+          "targetPct": 30.8,
           "rr": 2.2,
           "riskNote": "激进试空需严防空头陷阱（V型逼空），触及 LH/MA20 上方止损线必须无条件离场。"
         },
@@ -2008,13 +2008,13 @@
       ],
       "activeRRBox": {
         "direction": "short",
-        "entry": 137.77,
-        "stopLoss": 145.47,
-        "target": 120.83,
+        "entry": 139.43,
+        "stopLoss": 158.95,
+        "target": 96.49,
         "rr": 2.2,
         "style": "aggressive",
         "label": "激进 2.2R 计划",
-        "startIndex": 2503
+        "startIndex": 2504
       }
     }
   },
