@@ -3,7 +3,7 @@
   "symbol": "GC=F",
   "tvSymbol": "COMEX:GC1!",
   "name": "COMEX 黄金期货",
-  "updatedAt": "2026-12-19T03:40:14Z",
+  "updatedAt": "2026-12-19T11:25:10Z",
   "daily": [
     {
       "date": "2016-12-19",
@@ -22646,8 +22646,8 @@
       "open": 3717.5,
       "high": 3731.8,
       "low": 3644.2,
-      "close": 3675.1001,
-      "volume": 102032
+      "close": 3677.8999,
+      "volume": 114616
     }
   ],
   "weekly": [
@@ -27346,8 +27346,8 @@
       "open": 3756.3,
       "high": 3770.5,
       "low": 3632.7,
-      "close": 3675.1001,
-      "volume": 534337
+      "close": 3677.8999,
+      "volume": 546921
     }
   ]
 }
