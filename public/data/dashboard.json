@@ -1,11 +1,13 @@
 {
-  "generatedAt": "2026-12-20T11:32:09Z",
+  "generatedAt": "2026-12-20T16:43:51Z",
   "dataSources": [
     "Yahoo Finance v8 OHLCV (GLD, GC=F, MU, NVDA, SOXX, DX-Y.NYB, ^VIX, ^TNX)",
     "FRED St. Louis Fed CSV (DFII10, BAMLH0A0HYM2, DGS10)"
   ],
   "warnings": [
-    "FRED BAMLH0A0HYM2 fetch failed: curl: (22) The requested URL returned error: 403"
+    "FRED DFII10 fetch failed: curl: (22) The requested URL returned error: 403",
+    "FRED BAMLH0A0HYM2 fetch failed: curl: (22) The requested URL returned error: 403",
+    "FRED DGS10 fetch failed: curl: (22) The requested URL returned error: 403"
   ],
   "config": {
     "indicators": {
@@ -33,10 +35,10 @@
   },
   "macro": {
     "dashboardUrl": "https://qb-gan.github.io/macro-dashboard/",
-    "updatedAt": "2026-12-20T11:32:09Z",
+    "updatedAt": "2026-12-20T16:43:51Z",
     "regimeLabel": "流动性温和 · 顺势环境友好",
     "regimeTone": "green",
-    "summary": "DXY 106.29 (+2.3%/4W) · 10Y TIPS 2.86% (-0.02pp) · VIX 17.4 · US10Y 4.98% · SOXX 震荡",
+    "summary": "DXY 106.29 (+2.3%/4W) · VIX 17.4 · US10Y 4.98% · SOXX 震荡",
     "dxy": {
       "value": 106.29,
       "change4wPct": 2.3,
@@ -44,9 +46,9 @@
       "date": "2026-12-18"
     },
     "tips10y": {
-      "value": 2.86,
-      "change4wPp": -0.02,
-      "date": "2026-12-17"
+      "value": null,
+      "change4wPp": null,
+      "date": null
     },
     "hyOas": {
       "value": null,
@@ -131,11 +133,6 @@
             "name": "美元指数 DXY",
             "value": "106.29",
             "trend": "强势 (+2.3%/4W · 压制黄金)"
-          },
-          {
-            "name": "10Y TIPS 实际利率",
-            "value": "2.86%",
-            "trend": "偏高/上行 (-0.02pp/4W · 压制黄金)"
           },
           {
             "name": "VIX 恐慌指数",
@@ -610,11 +607,6 @@
             "name": "美元指数 DXY",
             "value": "106.29",
             "trend": "强势 (+2.3%/4W · 压制黄金)"
-          },
-          {
-            "name": "10Y TIPS 实际利率",
-            "value": "2.86%",
-            "trend": "偏高/上行 (-0.02pp/4W · 压制黄金)"
           },
           {
             "name": "VIX 恐慌指数",
