@@ -222,10 +222,11 @@ export function useDojoReplay(
       const riskPerShare = Math.max(Math.abs(entryPrice - stopLoss), 0.01);
       const riskUsd = stateRef.current.equity * RISK_PCT;
       const shares = riskUsd / riskPerShare;
+      const targetRR = config.signals.default_target_rr || 2.2;
       const targetPrice =
         direction === 'short'
-          ? Math.max(0.01, entryPrice - riskPerShare * 2.2)
-          : entryPrice + riskPerShare * 2.2;
+          ? Math.max(0.01, entryPrice - riskPerShare * targetRR)
+          : entryPrice + riskPerShare * targetRR;
 
       const evalRes = evaluateEntryDecision(direction, causalSnapshot, stopLoss);
       const newPos: OpenPosition = {
@@ -285,12 +286,20 @@ export function useDojoReplay(
       }
     }
 
+    // Never loosen stop or allow repeated +5 discipline farming on unchanged stop!
+    const isTightening =
+      pos.direction === 'short' ? newStop < pos.currentStop - 0.005 : newStop > pos.currentStop + 0.005;
+    if (pos.movedToBreakeven && !isTightening) return;
+    const grantBonus = !pos.movedToBreakeven;
+
     setPosition({
       ...pos,
       currentStop: newStop,
       movedToBreakeven: true,
     });
-    setDisciplineRaw((d) => Math.min(100, d + 5));
+    if (grantBonus) {
+      setDisciplineRaw((d) => Math.min(100, d + 5));
+    }
     setCoachLogs((logs) => [
       {
         id: `be-${stateRef.current.step}-${Date.now()}`,
@@ -298,7 +307,9 @@ export function useDojoReplay(
         date: causalSnapshot.latestBar.date,
         tone: 'good',
         title: `🛡️ 已移动止损至 $${newStop.toFixed(2)}`,
-        message: '成功锁定保本/浮盈护城河，接下来让趋势自然走出完整波段！',
+        message: grantBonus
+          ? '成功锁定保本/浮盈护城河（纪律 +5），接下来让趋势自然走出完整波段！'
+          : '已进一步收紧跟踪止损，保护既得浮盈。',
       },
       ...logs,
     ]);
@@ -436,6 +447,21 @@ export function useDojoReplay(
             });
             shouldStopAuto = true;
             break; // Stop fast-forward immediately so user sees stop-out!
+          }
+
+          // Alert when planned R:R target is reached while holding
+          const hitTarget =
+            (curPos.direction === 'short' && bar.low <= curPos.targetPrice) ||
+            (curPos.direction === 'long' && bar.high >= curPos.targetPrice);
+          if (hitTarget) {
+            newLogs.push({
+              id: `tp-hit-${curStep}-${Date.now()}`,
+              step: curStep,
+              date: bar.date,
+              tone: 'good',
+              title: `🎯 触及计划目标价 $${curPos.targetPrice.toFixed(2)} (${curPos.plannedRR.toFixed(1)}R)`,
+              message: '已达到预设盈亏比目标！可选择分批落袋（平仓）或收紧移动止损博取主升/主跌延续。',
+            });
           }
         }
 

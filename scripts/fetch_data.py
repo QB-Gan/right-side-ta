@@ -194,6 +194,66 @@ def fetch_yahoo_ohlcv(symbol: str, range_str: str = "10y") -> list[dict[str, Any
     return bars
 
 
+def fetch_treasury_real_10y(years: list[int]) -> list[tuple[str, float]]:
+    """Fetch official US Treasury 10Y Real TIPS yield CSV (Akamai-proof fallback for FRED DFII10)."""
+    out: dict[str, float] = {}
+    for yr in years:
+        url = (
+            f"https://home.treasury.gov/resource-center/data-chart-center/interest-rates/"
+            f"daily-treasury-rates.csv/{yr}/all?type=daily_treasury_real_yield_curve"
+            f"&field_tdr_date_value={yr}&page&_format=csv"
+        )
+        try:
+            raw = http_get(url, timeout=18, retries=1).decode("utf-8", errors="replace")
+        except Exception:  # noqa: BLE001
+            continue
+        rows = list(csv.reader(io.StringIO(raw)))
+        if len(rows) < 2:
+            continue
+        headers = [h.strip().strip('"').upper() for h in rows[0]]
+        if "10 YR" not in headers:
+            continue
+        col_i = headers.index("10 YR")
+        for row in rows[1:]:
+            if len(row) <= col_i:
+                continue
+            try:
+                d_iso = dt.datetime.strptime(row[0].strip(), "%m/%d/%Y").date().isoformat()
+                val = float(row[col_i].strip())
+                if math.isfinite(val):
+                    out[d_iso] = round(val, 2)
+            except ValueError:
+                continue
+    return sorted(out.items())
+
+
+def load_synced_macro_dashboard(macro_url: str) -> dict[str, Any] | None:
+    """
+    Sync with our upgraded Macro + Micro Liquidity Terminal v2.0 so both dashboards
+    always agree on regime, score, HY OAS, TIPS, SOFR-IORB, and Reserve Buffer.
+    Checks sibling repo `../trading/public/data/dashboard.json` first, then remote Pages URL.
+    """
+    local_candidate = PROJECT_ROOT.parent / "trading" / "public" / "data" / "dashboard.json"
+    if local_candidate.exists():
+        try:
+            data = json.loads(local_candidate.read_text(encoding="utf-8"))
+            if isinstance(data, dict) and data.get("thermometer"):
+                return data
+        except Exception:  # noqa: BLE001
+            pass
+
+    if macro_url:
+        try:
+            url = macro_url.rstrip("/") + "/data/dashboard.json"
+            raw = http_get(url, timeout=15, retries=1).decode("utf-8", errors="replace")
+            data = json.loads(raw)
+            if isinstance(data, dict) and data.get("thermometer"):
+                return data
+        except Exception:  # noqa: BLE001
+            pass
+    return None
+
+
 def fetch_fred_series(series_id: str) -> list[tuple[str, float]]:
     """Fetch a FRED CSV series (no User-Agent) and return sorted (YYYY-MM-DD, float)."""
     url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={urllib.parse.quote(series_id)}"
@@ -834,6 +894,7 @@ def compute_macro_context(
     hy_series: list[tuple[str, float]] | None,
     dgs10_series: list[tuple[str, float]] | None,
     generated_at: str,
+    synced_macro: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     # DXY
     dxy_obj: dict[str, Any] = {
@@ -934,32 +995,82 @@ def compute_macro_context(
             "date": lat["date"],
         }
 
-    # Macro Regime synthesis
-    stress_score = 0
-    if hy_obj["value"] is not None:
-        if hy_obj["value"] >= 4.5 or (hy_obj["change4wPp"] or 0) >= 0.45:
-            stress_score += 2
-        elif hy_obj["value"] >= 3.6 or (hy_obj["change4wPp"] or 0) >= 0.2:
-            stress_score += 1
-    if vix_obj["value"] is not None:
-        if vix_obj["value"] >= 25:
-            stress_score += 2
-        elif vix_obj["value"] >= 19:
-            stress_score += 1
-    if us10y_obj["change4wPp"] is not None and us10y_obj["change4wPp"] >= 0.35:
-        stress_score += 1
-    if soxx_obj["aboveMa50"] is False:
-        stress_score += 1
+    # Fill HY OAS / TIPS from synced Macro Dashboard v2.0 if FRED CSV was 403-blocked
+    synced_metrics = (synced_macro or {}).get("metrics") or {}
+    if hy_obj["value"] is None and isinstance(synced_metrics.get("hy_oas"), dict):
+        sm_hy = synced_metrics["hy_oas"]
+        if sm_hy.get("latest_value") is not None:
+            hy_obj = {
+                "value": safe_round(float(sm_hy["latest_value"]), 2),
+                "change4wPp": safe_round(float(sm_hy["change_4w"]), 2) if sm_hy.get("change_4w") is not None else None,
+                "date": sm_hy.get("latest_date"),
+            }
+    if tips_obj["value"] is None and isinstance(synced_metrics.get("tips_10y"), dict):
+        sm_t = synced_metrics["tips_10y"]
+        if sm_t.get("latest_value") is not None:
+            tips_obj = {
+                "value": safe_round(float(sm_t["latest_value"]), 2),
+                "change4wPp": safe_round(float(sm_t["change_4w"]), 2) if sm_t.get("change_4w") is not None else None,
+                "date": sm_t.get("latest_date"),
+            }
 
-    if stress_score >= 4:
-        regime_label = "信用/波动收紧 · 防御优先"
-        regime_tone = "red"
-    elif stress_score >= 2:
-        regime_label = "宏观分化 · 精选右侧结构"
-        regime_tone = "yellow"
+    # Macro Regime synthesis — prefer synced Macro+Micro Liquidity v2.0 Thermometer when available!
+    liq_score: float | None = None
+    sofr_iorb_bps: float | None = None
+    reserve_buf_pct: float | None = None
+
+    if synced_macro and isinstance(synced_macro.get("thermometer"), dict):
+        th = synced_macro["thermometer"]
+        if th.get("score") is not None and th.get("light") in ("green", "yellow", "red"):
+            liq_score = safe_round(float(th["score"]), 1)
+            regime_tone = str(th["light"])
+            regime_label = str(th.get("regime_label") or "宏微观流动性同步")
+        else:
+            regime_tone = ""
+            regime_label = ""
+        lens = synced_macro.get("liquidity_lens") or {}
+        if isinstance(lens.get("structure"), dict) and lens["structure"].get("sofr_iorb_bps") is not None:
+            sofr_iorb_bps = safe_round(float(lens["structure"]["sofr_iorb_bps"]), 1)
+        if isinstance(lens.get("quantity"), dict) and lens["quantity"].get("reserve_buffer_pct") is not None:
+            reserve_buf_pct = safe_round(float(lens["quantity"]["reserve_buffer_pct"]), 2)
     else:
-        regime_label = "流动性温和 · 顺势环境友好"
-        regime_tone = "green"
+        regime_tone = ""
+        regime_label = ""
+
+    if not regime_tone:
+        # Standalone fallback regime synthesis (level + momentum aware, includes TIPS 10Y & DXY!)
+        stress_score = 0
+        if hy_obj["value"] is not None:
+            if hy_obj["value"] >= 4.2 or (hy_obj["change4wPp"] or 0) >= 0.4:
+                stress_score += 2
+            elif hy_obj["value"] >= 3.5 or (hy_obj["change4wPp"] or 0) >= 0.2:
+                stress_score += 1
+        if tips_obj["value"] is not None:
+            if tips_obj["value"] >= 2.4:
+                stress_score += 2
+            elif tips_obj["value"] >= 2.0:
+                stress_score += 1
+        if us10y_obj["value"] is not None and (us10y_obj["value"] >= 4.75 or (us10y_obj["change4wPp"] or 0) >= 0.3):
+            stress_score += 1
+        if dxy_obj["value"] is not None and dxy_obj["value"] >= 104.5 and dxy_obj["aboveMa20"]:
+            stress_score += 1
+        if vix_obj["value"] is not None:
+            if vix_obj["value"] >= 25:
+                stress_score += 2
+            elif vix_obj["value"] >= 19:
+                stress_score += 1
+        if soxx_obj["aboveMa50"] is False:
+            stress_score += 1
+
+        if stress_score >= 4:
+            regime_label = "流动性紧缩警戒 · 防御优先"
+            regime_tone = "red"
+        elif stress_score >= 2:
+            regime_label = "宏观分化 · 精选右侧结构"
+            regime_tone = "yellow"
+        else:
+            regime_label = "流动性温和 · 顺势环境友好"
+            regime_tone = "green"
 
     parts: list[str] = []
     if dxy_obj["value"] is not None:
@@ -989,6 +1100,9 @@ def compute_macro_context(
         "updatedAt": generated_at,
         "regimeLabel": regime_label,
         "regimeTone": regime_tone,
+        "liquidityScore": liq_score,
+        "sofrIorbBps": sofr_iorb_bps,
+        "reserveBufferPct": reserve_buf_pct,
         "summary": summary,
         "dxy": dxy_obj,
         "tips10y": tips_obj,
@@ -1066,10 +1180,9 @@ def compute_macro_wind(
 
         if tips["value"] is not None:
             t_chg = tips["change4wPp"] or 0.0
-            if t_chg >= 0.12 or tips["value"] >= 2.2:
-                if t_chg >= 0.12:
-                    long_score -= 1
-                t_tr = f"偏高/上行 ({t_chg:+.2f}pp/4W · 压制黄金)"
+            if t_chg >= 0.12 or tips["value"] >= 2.25:
+                long_score -= 1
+                t_tr = f"高位压制 ({t_chg:+.2f}pp/4W · 压制无息黄金)"
             elif t_chg <= -0.12:
                 long_score += 1
                 t_tr = f"回落 ({t_chg:+.2f}pp/4W · 利好黄金)"
@@ -1084,12 +1197,15 @@ def compute_macro_wind(
             )
 
         if vix["value"] is not None:
+            # In a Phase-1 liquidity squeeze (red regime + high real yields), high VIX causes
+            # margin-call liquidation across gold too and does NOT cancel USD/TIPS headwinds.
+            liq_squeeze = macro.get("regimeTone") == "red" and (tips["value"] or 0.0) >= 2.35
             v_tr = (
-                "避险升温 (支撑金价)"
-                if vix["value"] >= 22
-                else ("低波平静" if vix["value"] <= 15 else "中性波动")
+                "流动性紧缩高波 (谨防保证金抛压)"
+                if (vix["value"] >= 22 and liq_squeeze)
+                else ("避险升温 (支撑金价)" if vix["value"] >= 22 else ("低波平静" if vix["value"] <= 15 else "中性波动"))
             )
-            if vix["value"] >= 22:
+            if vix["value"] >= 22 and not liq_squeeze:
                 long_score += 1
             metrics.append(
                 {"name": "VIX 恐慌指数", "value": f"{vix['value']:.1f}", "trend": v_tr}
@@ -2465,26 +2581,49 @@ def main() -> int:
             warnings.append(msg)
             print(f"[WARN] {msg}", file=sys.stderr)
 
-    # Require core 4 tickers
+    # Require core 4 tickers (with automatic carry-forward from existing snapshot on transient Yahoo glitch)
     for t_cfg in cfg["tickers"]:
+        tid = t_cfg["id"]
         sym = t_cfg["symbol"]
         if sym not in yahoo_data or len(yahoo_data[sym]) < 260:
+            prev_file = out_dir / "tickers" / f"{tid}.json"
+            if prev_file.exists():
+                try:
+                    prev_payload = json.loads(prev_file.read_text(encoding="utf-8"))
+                    prev_daily = prev_payload.get("daily") or []
+                    if len(prev_daily) >= 260:
+                        yahoo_data[sym] = prev_daily
+                        warnings.append(f"Yahoo {sym} carried forward from existing snapshot ({prev_daily[-1]['date']}).")
+                        continue
+                except Exception:  # noqa: BLE001
+                    pass
             raise RuntimeError(f"Critical ticker {sym} missing or insufficient bars")
 
-    # 2. Fetch FRED CSV macro series
-    fred_data: dict[str, list[tuple[str, float]] | None] = {}
+    # 2. Fetch official US Treasury Real TIPS (Akamai-proof) + Sync Macro Liquidity Dashboard v2.0 + optional FRED
+    cur_yr = dt.datetime.now(dt.timezone.utc).year
+    treasury_tips = fetch_treasury_real_10y(list(range(cur_yr - 8, cur_yr + 1)))
+    if treasury_tips:
+        print(f"[OK] Treasury 10Y TIPS: {len(treasury_tips):4d} rows (latest {treasury_tips[-1][0]} = {treasury_tips[-1][1]})")
+
+    synced_macro = load_synced_macro_dashboard(cfg["macro_dashboard_url"])
+    if synced_macro:
+        th = synced_macro.get("thermometer") or {}
+        print(f"[OK] Synced Macro+Micro v2.0: score={th.get('score')} ({th.get('light')} · {th.get('regime_label')})")
+
+    fred_data: dict[str, list[tuple[str, float]] | None] = {"DFII10": treasury_tips or None, "BAMLH0A0HYM2": None, "DGS10": None}
     for fid in ("DFII10", "BAMLH0A0HYM2", "DGS10"):
+        if fid == "DFII10" and treasury_tips:
+            continue
         try:
             ser = fetch_fred_series(fid)
             fred_data[fid] = ser
             print(f"[OK] FRED  {fid:12s}: {len(ser):5d} rows (latest {ser[-1][0]} = {ser[-1][1]})")
         except Exception as exc:  # noqa: BLE001
-            fred_data[fid] = None
-            msg = f"FRED {fid} fetch failed: {exc}"
+            msg = f"FRED {fid} unavailable ({exc}); using Treasury/synced fallback."
             warnings.append(msg)
             print(f"[WARN] {msg}", file=sys.stderr)
 
-    # 3. Compute Macro Context
+    # 3. Compute Macro Context (synchronized with Macro+Micro v2.0)
     macro_ctx = compute_macro_context(
         macro_url=cfg["macro_dashboard_url"],
         dxy_bars=yahoo_data.get("DX-Y.NYB"),
@@ -2495,6 +2634,7 @@ def main() -> int:
         hy_series=fred_data.get("BAMLH0A0HYM2"),
         dgs10_series=fred_data.get("DGS10"),
         generated_at=generated_at,
+        synced_macro=synced_macro,
     )
 
     # 4. Analyze each ticker & write public/data/tickers/{id}.json

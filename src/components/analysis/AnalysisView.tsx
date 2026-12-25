@@ -13,6 +13,7 @@ import { TradingViewWidget } from '../charts/TradingViewWidget';
 import { SignalBadge } from '../common/SignalBadge';
 import { ChecklistPanel } from './ChecklistPanel';
 import { PlaybookCompareCard } from './PlaybookCompareCard';
+import { PositionSizerCard } from './PositionSizerCard';
 
 interface AnalysisViewProps {
   dashboard: DashboardSnapshot;
@@ -303,6 +304,9 @@ export const AnalysisView: React.FC<AnalysisViewProps> = ({
 
       {/* Dual Playbook Card */}
       <PlaybookCompareCard ticker={summary} />
+
+      {/* Built-in 以损定仓 Position Sizer */}
+      <PositionSizerCard ticker={summary} />
 
       {/* Checklist & Structure Events */}
       <ChecklistPanel

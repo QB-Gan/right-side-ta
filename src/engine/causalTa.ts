@@ -100,8 +100,18 @@ function smaAt(vals: number[], endIdx: number, period: number): number | null {
 function computeEmaLast(vals: number[], period: number): number {
   if (vals.length === 0) return 0;
   const k = 2 / (period + 1);
-  let ema = vals[0];
-  for (let i = 1; i < vals.length; i++) {
+  if (vals.length < period) {
+    let ema = vals[0];
+    for (let i = 1; i < vals.length; i++) {
+      ema = vals[i] * k + ema * (1 - k);
+    }
+    return ema;
+  }
+  // SMA-seeded EMA to match Python fetch_data.py and TradingView ta.ema()
+  let sum = 0;
+  for (let i = 0; i < period; i++) sum += vals[i];
+  let ema = sum / period;
+  for (let i = period; i < vals.length; i++) {
     ema = vals[i] * k + ema * (1 - k);
   }
   return ema;
@@ -117,12 +127,19 @@ function computeAtrSeries(bars: OhlcvBar[], period: number): number[] {
     const pc = bars[i - 1].close;
     trs[i] = Math.max(b.high - b.low, Math.abs(b.high - pc), Math.abs(b.low - pc));
   }
+  // Wilder's smoothed ATR (RMA) to match Python fetch_data.py and TradingView ta.atr()
   const atrs: number[] = new Array(n);
   let sum = 0;
+  let wilder = 0;
   for (let i = 0; i < n; i++) {
-    sum += trs[i];
-    if (i >= period) sum -= trs[i - period];
-    atrs[i] = sum / Math.min(i + 1, period);
+    if (i < period) {
+      sum += trs[i];
+      wilder = sum / (i + 1);
+      atrs[i] = wilder;
+    } else {
+      wilder = (wilder * (period - 1) + trs[i]) / period;
+      atrs[i] = wilder;
+    }
   }
   return atrs;
 }
@@ -204,28 +221,28 @@ export function evaluateCausalSlice(
     let isLow = true;
     const hVal = bars[i].high;
     const lVal = bars[i].low;
-    for (let j = i - L; j <= i + R; j++) {
+    // Strict on left (j < i), non-strict on right (j > i) — exact parity with Python fetch_data.py
+    for (let j = i - L; j < i; j++) {
+      if (bars[j].high >= hVal) isHigh = false;
+      if (bars[j].low <= lVal) isLow = false;
+    }
+    for (let j = i + 1; j <= i + R; j++) {
       if (bars[j].high > hVal) isHigh = false;
       if (bars[j].low < lVal) isLow = false;
-      if (!isHigh && !isLow) break;
     }
-    if (isHigh) {
-      rawPivots.push({
-        index: i,
-        confirmedIndex: i + R,
-        type: 'H',
-        price: hVal,
-        atr: atrs[i] || atr14,
-      });
-    }
-    if (isLow) {
-      rawPivots.push({
-        index: i,
-        confirmedIndex: i + R,
-        type: 'L',
-        price: lVal,
-        atr: atrs[i] || atr14,
-      });
+    if (!isHigh && !isLow) continue;
+    // Outside bar tie-breaker: choose opposite of previous pivot type
+    if (isHigh && isLow) {
+      const prevType = rawPivots.length > 0 ? rawPivots[rawPivots.length - 1].type : 'L';
+      if (prevType === 'H') {
+        rawPivots.push({ index: i, confirmedIndex: i + R, type: 'L', price: lVal, atr: atrs[i] || atr14 });
+      } else {
+        rawPivots.push({ index: i, confirmedIndex: i + R, type: 'H', price: hVal, atr: atrs[i] || atr14 });
+      }
+    } else if (isHigh) {
+      rawPivots.push({ index: i, confirmedIndex: i + R, type: 'H', price: hVal, atr: atrs[i] || atr14 });
+    } else {
+      rawPivots.push({ index: i, confirmedIndex: i + R, type: 'L', price: lVal, atr: atrs[i] || atr14 });
     }
   }
 
@@ -239,8 +256,8 @@ export function evaluateCausalSlice(
     const last = filtered[filtered.length - 1];
     if (pt.type === last.type) {
       if (
-        (pt.type === 'H' && pt.price >= last.price) ||
-        (pt.type === 'L' && pt.price <= last.price)
+        (pt.type === 'H' && pt.price > last.price) ||
+        (pt.type === 'L' && pt.price < last.price)
       ) {
         filtered[filtered.length - 1] = pt;
       }
@@ -280,8 +297,8 @@ export function evaluateCausalSlice(
   // 2. Causal BOS / CHoCH / Liquidity Sweep events (scan recent 120 bars causally)
   const events: StructureEvent[] = [];
   let runningBias: TrendDir = 'chop';
-  let lastBrokenHighIdx = -1;
-  let lastBrokenLowIdx = -1;
+  const brokenHighIds = new Set<number>();
+  const brokenLowIds = new Set<number>();
   const scanStart = Math.max(L + R + 1, n - 120);
 
   for (let i = scanStart; i < n; i++) {
@@ -301,7 +318,7 @@ export function evaluateCausalSlice(
     const upperWickRatio = (b.high - Math.max(b.open, b.close)) / barRange;
     const lowerWickRatio = (Math.min(b.open, b.close) - b.low) / barRange;
 
-    if (latestH && latestH.index !== lastBrokenHighIdx) {
+    if (latestH && !brokenHighIds.has(latestH.index)) {
       if (b.close > latestH.price) {
         const isChoch = runningBias === 'bear' || latestH.label === 'LH';
         events.push({
@@ -314,7 +331,7 @@ export function evaluateCausalSlice(
           detail: `收盘 $${round2(b.close)} 突破前高 $${latestH.price}`,
         });
         runningBias = 'bull';
-        lastBrokenHighIdx = latestH.index;
+        brokenHighIds.add(latestH.index);
       } else if (
         b.high > latestH.price &&
         b.close < latestH.price &&
@@ -332,7 +349,7 @@ export function evaluateCausalSlice(
       }
     }
 
-    if (latestL && latestL.index !== lastBrokenLowIdx) {
+    if (latestL && !brokenLowIds.has(latestL.index)) {
       if (b.close < latestL.price) {
         const isChoch = runningBias === 'bull' || latestL.label === 'HL';
         events.push({
@@ -345,7 +362,7 @@ export function evaluateCausalSlice(
           detail: `收盘 $${round2(b.close)} 跌破前低 $${latestL.price}`,
         });
         runningBias = 'bear';
-        lastBrokenLowIdx = latestL.index;
+        brokenLowIds.add(latestL.index);
       } else if (
         b.low < latestL.price &&
         b.close > latestL.price &&

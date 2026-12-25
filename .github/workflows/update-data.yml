@@ -35,6 +35,9 @@ jobs:
         with:
           python-version: "3.13"
 
+      - name: Run TA engine unit tests
+        run: python3 -m unittest discover -s scripts -p "test_*.py" -v
+
       - name: Fetch market data and rebuild TA snapshots
         run: python3 scripts/fetch_data.py --output-dir public/data
 

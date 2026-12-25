@@ -171,6 +171,9 @@ export interface MacroContext {
   updatedAt: string;
   regimeLabel: string;
   regimeTone: 'green' | 'yellow' | 'red';
+  liquidityScore?: number | null;
+  sofrIorbBps?: number | null;
+  reserveBufferPct?: number | null;
   summary: string;
   dxy: { value: number | null; change4wPct: number | null; aboveMa20: boolean | null; date: string | null };
   tips10y: { value: number | null; change4wPp: number | null; date: string | null };
