@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T04:22:40Z",
+  "generatedAt": "2026-12-25T12:58:13Z",
   "dataSources": [
     "Yahoo Finance v8 OHLCV (GLD, GC=F, MU, NVDA, SOXX, DX-Y.NYB, ^VIX, ^TNX)",
     "FRED St. Louis Fed CSV (DFII10, BAMLH0A0HYM2, DGS10)"
@@ -31,7 +31,7 @@
   },
   "macro": {
     "dashboardUrl": "https://qb-gan.github.io/macro-dashboard/",
-    "updatedAt": "2026-12-25T04:22:40Z",
+    "updatedAt": "2026-12-25T12:58:13Z",
     "regimeLabel": "流动性紧缩警戒",
     "regimeTone": "red",
     "liquidityScore": 13.7,
@@ -564,7 +564,7 @@
       "change1dPct": 0.78,
       "change5dPct": -2.35,
       "change20dPct": 3.14,
-      "volumeRatio": 0.46,
+      "volumeRatio": 0.66,
       "atr14": 97.05,
       "atrPct": 2.66,
       "rsi14": 42.9,
@@ -651,7 +651,7 @@
           "label": "量价配合 (突破放量/回踩缩量)",
           "pass": true,
           "neutral": false,
-          "detail": "当日量比 0.46x（突破需≥1.25x，回踩宜≤0.9x）"
+          "detail": "当日量比 0.66x（突破需≥1.25x，回踩宜≤0.9x）"
         },
         {
           "id": "bias_room",
