@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T22:27:06Z",
+  "generatedAt": "2026-12-25T03:46:01Z",
   "dataSources": [
     "Yahoo Finance v8 OHLCV (GLD, GC=F, MU, NVDA, SOXX, DX-Y.NYB, ^VIX, ^TNX)",
     "FRED St. Louis Fed CSV (DFII10, BAMLH0A0HYM2, DGS10)"
@@ -31,10 +31,13 @@
   },
   "macro": {
     "dashboardUrl": "https://qb-gan.github.io/macro-dashboard/",
-    "updatedAt": "2026-12-24T22:27:06Z",
-    "regimeLabel": "流动性温和 · 顺势环境友好",
-    "regimeTone": "green",
-    "summary": "DXY 106.06 (+2.3%/4W) · 10Y TIPS 2.86% (+0.07pp) · HY OAS 3.55% (-0.22pp) · VIX 14.8 · US10Y 5.03% · SOXX 震荡",
+    "updatedAt": "2026-12-25T03:46:01Z",
+    "regimeLabel": "流动性中性分化",
+    "regimeTone": "yellow",
+    "liquidityScore": 47.1,
+    "sofrIorbBps": null,
+    "reserveBufferPct": null,
+    "summary": "DXY 106.06 (+2.3%/4W) · 10Y TIPS 2.87% (+0.14pp) · HY OAS 3.55% (-0.22pp) · VIX 14.8 · US10Y 5.03% · SOXX 震荡",
     "dxy": {
       "value": 106.06,
       "change4wPct": 2.31,
@@ -42,9 +45,9 @@
       "date": "2026-12-24"
     },
     "tips10y": {
-      "value": 2.86,
-      "change4wPp": 0.07,
-      "date": "2026-12-22"
+      "value": 2.87,
+      "change4wPp": 0.14,
+      "date": "2026-12-24"
     },
     "hyOas": {
       "value": 3.55,
@@ -132,8 +135,8 @@
           },
           {
             "name": "10Y TIPS 实际利率",
-            "value": "2.86%",
-            "trend": "偏高/上行 (+0.07pp/4W · 压制黄金)"
+            "value": "2.87%",
+            "trend": "高位压制 (+0.14pp/4W · 压制无息黄金)"
           },
           {
             "name": "VIX 恐慌指数",
@@ -611,8 +614,8 @@
           },
           {
             "name": "10Y TIPS 实际利率",
-            "value": "2.86%",
-            "trend": "偏高/上行 (+0.07pp/4W · 压制黄金)"
+            "value": "2.87%",
+            "trend": "高位压制 (+0.14pp/4W · 压制无息黄金)"
           },
           {
             "name": "VIX 恐慌指数",
@@ -1041,7 +1044,7 @@
       "change5dPct": -11.59,
       "change20dPct": 26.43,
       "volumeRatio": 0.41,
-      "atr14": 56.48,
+      "atr14": 56.5,
       "atrPct": 7.43,
       "rsi14": 49.9,
       "bias20Pct": 2.17,
@@ -1169,9 +1172,9 @@
           "triggerCondition": "放量（≥1.25x）收盘突破箱体上沿 774.80 且 MA20 拐头向上",
           "entryZone": "突破 774.80 后回踩确认",
           "entryPrice": 774.8,
-          "stopLoss": 690.08,
-          "stopPct": 10.93,
-          "targetPrice": 961.18,
+          "stopLoss": 690.05,
+          "stopPct": 10.94,
+          "targetPrice": 961.25,
           "targetPct": 24.06,
           "rr": 2.2,
           "riskNote": "当前震荡无序，此预案尚未激活，严禁提前在箱体中部赌方向。"
@@ -1184,10 +1187,10 @@
           "triggerCondition": "放量（≥1.25x）收盘跌破箱体下沿 744.08 且均线空头散发",
           "entryZone": "跌破 744.08 后反抽遇阻",
           "entryPrice": 744.08,
-          "stopLoss": 828.8,
+          "stopLoss": 828.83,
           "stopPct": 11.39,
-          "targetPrice": 930.46,
-          "targetPct": 25.05,
+          "targetPrice": 930.53,
+          "targetPct": 25.06,
           "rr": 2.2,
           "riskNote": "震荡期空仓本身就是高胜率策略，等待市场自己选出方向。"
         }
