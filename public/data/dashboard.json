@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T22:25:46Z",
+  "generatedAt": "2026-12-26T04:20:56Z",
   "dataSources": [
     "Yahoo Finance v8 OHLCV (GLD, GC=F, MU, NVDA, SOXX, DX-Y.NYB, ^VIX, ^TNX)",
     "FRED St. Louis Fed CSV (DFII10, BAMLH0A0HYM2, DGS10)"
@@ -31,10 +31,10 @@
   },
   "macro": {
     "dashboardUrl": "https://qb-gan.github.io/macro-dashboard/",
-    "updatedAt": "2026-12-25T22:25:46Z",
+    "updatedAt": "2026-12-26T04:20:56Z",
     "regimeLabel": "流动性紧缩警戒",
     "regimeTone": "red",
-    "liquidityScore": 13.7,
+    "liquidityScore": 13.9,
     "sofrIorbBps": 4.0,
     "reserveBufferPct": 11.34,
     "summary": "DXY 106.06 (+2.3%/4W) · 10Y TIPS 2.87% (+0.14pp) · HY OAS 3.55% (-0.22pp) · VIX 14.8 · US10Y 5.03% · SOXX 震荡",
