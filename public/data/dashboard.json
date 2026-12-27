@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T03:59:10Z",
+  "generatedAt": "2026-12-27T12:34:37Z",
   "dataSources": [
     "Yahoo Finance v8 OHLCV (GLD, GC=F, MU, NVDA, SOXX, DX-Y.NYB, ^VIX, ^TNX)",
     "FRED St. Louis Fed CSV (DFII10, BAMLH0A0HYM2, DGS10)"
@@ -31,7 +31,7 @@
   },
   "macro": {
     "dashboardUrl": "https://qb-gan.github.io/macro-dashboard/",
-    "updatedAt": "2026-12-27T03:59:10Z",
+    "updatedAt": "2026-12-27T12:34:37Z",
     "regimeLabel": "流动性紧缩警戒",
     "regimeTone": "red",
     "liquidityScore": 14.0,
@@ -560,21 +560,21 @@
       "isPrimary": false,
       "linkedFuturesId": null,
       "latestDate": "2026-12-24",
-      "price": 3646.7,
-      "change1dPct": 0.78,
-      "change5dPct": -2.35,
-      "change20dPct": 3.14,
-      "volumeRatio": 0.66,
+      "price": 3651.5,
+      "change1dPct": 0.91,
+      "change5dPct": -2.23,
+      "change20dPct": 3.27,
+      "volumeRatio": 0.46,
       "atr14": 97.05,
       "atrPct": 2.66,
-      "rsi14": 42.9,
-      "bias20Pct": -1.48,
-      "bias20Atr": -0.56,
-      "ema10": 3666.79,
-      "ma20": 3701.38,
-      "ma50": 3849.84,
-      "ma200": 4280.67,
-      "ma20Slope5d": 0.32,
+      "rsi14": 43.3,
+      "bias20Pct": -1.35,
+      "bias20Atr": -0.52,
+      "ema10": 3667.66,
+      "ma20": 3701.62,
+      "ma50": 3849.93,
+      "ma200": 4280.69,
+      "ma20Slope5d": 0.33,
       "ma50Slope5d": -1.36,
       "dailyTrend": "bear",
       "dailyTrendLabel": "日线空头趋势",
@@ -584,14 +584,14 @@
       "signalState": "AGGRESSIVE_SHORT_WATCH",
       "signalLabel": "空头反弹压制观察",
       "signalTone": "orange",
-      "headlineView": "日线空头格局（MA20<3849.84 MA50），密切观察价格反弹至 EMA10(3666.79)/MA20(3701.38) 压制带后的滞涨阴线或跌破 3425.20。",
+      "headlineView": "日线空头格局（MA20<3849.93 MA50），密切观察价格反弹至 EMA10(3667.66)/MA20(3701.62) 压制带后的滞涨阴线或跌破 3425.20。",
       "forbiddenAction": "严禁在下降趋势中把死猫跳当成反转抄底！只顺空或空仓等待。",
       "invalidationLine": {
         "price": 3910.32,
         "label": "空头结构失效线 (3910.32)"
       },
       "keyLevels": {
-        "resistance": 3701.38,
+        "resistance": 3701.62,
         "support": 3549.9,
         "necklineShort": 3425.2,
         "necklineLong": 3881.2,
@@ -637,7 +637,7 @@
           "label": "日线均线排列与斜率",
           "pass": false,
           "neutral": false,
-          "detail": "MA20 3701.38 (+0.32%/5d) / MA50 3849.84 (-1.36%/5d)"
+          "detail": "MA20 3701.62 (+0.33%/5d) / MA50 3849.93 (-1.36%/5d)"
         },
         {
           "id": "price_structure",
@@ -651,14 +651,14 @@
           "label": "量价配合 (突破放量/回踩缩量)",
           "pass": true,
           "neutral": false,
-          "detail": "当日量比 0.66x（突破需≥1.25x，回踩宜≤0.9x）"
+          "detail": "当日量比 0.46x（突破需≥1.25x，回踩宜≤0.9x）"
         },
         {
           "id": "bias_room",
           "label": "MA20 乖离空间健康",
           "pass": true,
           "neutral": false,
-          "detail": "乖离 -1.5% (-0.56 ATR，警戒阈值 ±2.2 ATR)"
+          "detail": "乖离 -1.4% (-0.52 ATR，警戒阈值 ±2.2 ATR)"
         },
         {
           "id": "macro_wind",
@@ -674,13 +674,13 @@
           "title": "激进顺势 · 反弹均线遇阻试空",
           "direction": "short",
           "active": true,
-          "triggerCondition": "弱反弹至 EMA10(3666.79)~MA20(3701.38) 阻力带出现长上影或阴包阳",
-          "entryZone": "3666.79 - 3701.38",
-          "entryPrice": 3646.7,
-          "stopLoss": 3749.9,
-          "stopPct": 2.83,
-          "targetPrice": 3419.66,
-          "targetPct": 6.23,
+          "triggerCondition": "弱反弹至 EMA10(3667.66)~MA20(3701.62) 阻力带出现长上影或阴包阳",
+          "entryZone": "3667.66 - 3701.62",
+          "entryPrice": 3651.5,
+          "stopLoss": 3750.14,
+          "stopPct": 2.7,
+          "targetPrice": 3434.49,
+          "targetPct": 5.94,
           "rr": 2.2,
           "riskNote": "激进试空需严防空头陷阱（V型逼空），触及 LH/MA20 上方止损线必须无条件离场。"
         },
@@ -1021,9 +1021,9 @@
       ],
       "activeRRBox": {
         "direction": "short",
-        "entry": 3646.7,
-        "stopLoss": 3749.9,
-        "target": 3419.66,
+        "entry": 3651.5,
+        "stopLoss": 3750.14,
+        "target": 3434.49,
         "rr": 2.2,
         "style": "aggressive",
         "label": "激进 2.2R 计划",
