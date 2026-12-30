@@ -3,7 +3,7 @@
   "symbol": "GLD",
   "tvSymbol": "AMEX:GLD",
   "name": "黄金 ETF (GLD)",
-  "updatedAt": "2026-12-29T23:00:03Z",
+  "updatedAt": "2026-12-30T04:43:22Z",
   "daily": [
     {
       "date": "2016-12-30",
@@ -22607,11 +22607,11 @@
     {
       "date": "2026-12-29",
       "timestamp": 1798554600000,
-      "open": 328.802,
-      "high": 328.89,
+      "open": 328.8,
+      "high": 328.9,
       "low": 323.92,
       "close": 324.24,
-      "volume": 7127247
+      "volume": 7297100
     }
   ],
   "weekly": [
@@ -27320,7 +27320,7 @@
       "high": 329.51,
       "low": 323.92,
       "close": 324.24,
-      "volume": 13011247
+      "volume": 13181100
     }
   ]
 }
