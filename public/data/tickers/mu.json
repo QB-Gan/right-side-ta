@@ -3,7 +3,7 @@
   "symbol": "MU",
   "tvSymbol": "NASDAQ:MU",
   "name": "美光科技 (MU)",
-  "updatedAt": "2026-12-31T00:01:07Z",
+  "updatedAt": "2026-12-31T04:49:02Z",
   "daily": [
     {
       "date": "2017-01-03",
@@ -22611,7 +22611,7 @@
       "high": 720.25,
       "low": 694.16,
       "close": 698.22,
-      "volume": 25003788
+      "volume": 25102600
     }
   ],
   "weekly": [
@@ -27311,7 +27311,7 @@
       "high": 752.88,
       "low": 694.16,
       "close": 698.22,
-      "volume": 78167288
+      "volume": 78266100
     }
   ]
 }
