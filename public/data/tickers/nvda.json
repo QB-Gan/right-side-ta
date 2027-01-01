@@ -3,7 +3,7 @@
   "symbol": "NVDA",
   "tvSymbol": "NASDAQ:NVDA",
   "name": "英伟达 (NVDA)",
-  "updatedAt": "2026-12-31T23:04:50Z",
+  "updatedAt": "2027-01-01T05:05:24Z",
   "daily": [
     {
       "date": "2017-01-03",
@@ -22616,11 +22616,11 @@
     {
       "date": "2026-12-31",
       "timestamp": 1798727400000,
-      "open": 135.455,
+      "open": 135.45,
       "high": 136.64,
       "low": 133.91,
       "close": 134.85,
-      "volume": 139787428
+      "volume": 140789800
     }
   ],
   "weekly": [
@@ -27320,7 +27320,7 @@
       "high": 143.15,
       "low": 133.91,
       "close": 134.85,
-      "volume": 575704628
+      "volume": 576707000
     }
   ]
 }
